@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katsy | Hi I'm japanese.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <style>
+        body {
+            /* ウユニ塩湖の画像を正しく指定 */
+            background-image: url('https://images.unsplash.com'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            transition: background-color 0.5s ease;
+        }
+        .dark body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            z-index: -1;
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .dark .glass-panel {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+    </style>
+</head>
+<body class="font-mono text-sky-950 transition-colors duration-500">
+
+    <!-- 右上の切り替えボタン -->
+    <button onclick="toggleDarkMode()" class="fixed top-6 right-6 z-50 p-3 bg-white/20 hover:bg-white/40 border border-white/30 backdrop-blur-md rounded-full transition-all shadow-lg group">
+        <i id="theme-icon" data-lucide="sun" class="w-6 h-6 text-yellow-400 group-hover:rotate-45 transition-transform"></i>
+    </button>
+
+    <div class="min-h-screen flex flex-col items-center justify-center p-6 text-center">
+        
+        <!-- 上部のメッセージ -->
+        <div class="absolute top-8 text-sky-400 dark:text-sky-300 text-sm tracking-[0.3em] uppercase font-bold drop-shadow-md w-full">
+            This is katsy_lab page
+        </div>
+
+        <div class="max-w-sm w-full glass-panel rounded-[2.5rem] shadow-2xl p-10 transition-all hover:scale-[1.02]">
+            <h1 class="text-4xl font-black mb-2 tracking-tighter text-sky-900 dark:text-sky-100 transition-colors">Katsy</h1>
+            <p class="text-sky-800 dark:text-sky-300 mb-10 text-lg font-bold opacity-80 transition-colors">Hi I'm japanese.</p>
+
+            <div class="space-y-4">
+                <!-- GitHub -->
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" 
+                   class="flex items-center justify-between w-full py-4 px-6 bg-white/90 dark:bg-slate-800/90 text-sky-900 dark:text-sky-100 rounded-2xl hover:bg-sky-50 dark:hover:bg-slate-700 transition-all group shadow-xl">
+                    <span class="flex items-center gap-3 font-bold">
+                        <i data-lucide="github" class="w-5 h-5 text-sky-600 dark:text-sky-400"></i> GitHub
+                    </span>
+                    <i data-lucide="external-link" class="w-4 h-4 opacity-40 group-hover:opacity-100 transition-opacity"></i>
+                </a>
+
+                <!-- X (Twitter) -->
+                <a href="https://x.com" target="_blank" rel="noopener noreferrer" 
+                   class="flex items-center justify-between w-full py-4 px-6 bg-sky-600/90 dark:bg-sky-700/90 text-white rounded-2xl hover:bg-sky-500 transition-all group shadow-xl">
+                    <span class="flex items-center gap-3 font-bold">
+                        <i data-lucide="twitter" class="w-5 h-5 text-sky-100"></i> X (Twitter)
+                    </span>
+                    <i data-lucide="external-link" class="w-4 h-4 opacity-40 group-hover:opacity-100 transition-opacity"></i>
+                </a>
+            </div>
+
+            <!-- 下部の制作メモ：複数行リスト -->
+            <div class="mt-12 pt-8 border-t border-sky-300/30 text-left cursor-default">
+                <p class="text-[10px] font-bold text-sky-600 dark:text-sky-400/70 uppercase tracking-widest mb-4">Next Project</p>
+                
+                <ul class="space-y-4">
+                    <li class="group/item">
+                        <p class="text-sm text-sky-900 dark:text-sky-100 flex items-center gap-3 font-bold transition-transform group-hover/item:translate-x-1">
+                            <span class="relative flex h-3 w-3">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-3 w-3 bg-sky-500"></span>
+                            </span>
+                            Paper plugins
+                        </p>
+                        <p class="text-[10px] text-sky-700/60 dark:text-sky-400/50 ml-6 mt-1 font-medium">Developing Minecraft server tools.</p>
+                    </li>
+                    <li class="group/item">
+                        <p class="text-sm text-sky-900 dark:text-sky-100 flex items-center gap-3 font-bold transition-transform group-hover/item:translate-x-1 opacity-60">
+                            <span class="relative flex h-3 w-3">
+                                <span class="relative inline-flex rounded-full h-3 w-3 bg-slate-300 dark:bg-slate-600"></span>
+                            </span>
+                            Chrome Extension
+                        </p>
+                        <p class="text-[10px] text-sky-700/60 dark:text-sky-400/50 ml-6 mt-1 font-medium">Coming soon...</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 更新日時とフッター -->
+        <div class="mt-8 flex flex-col items-center gap-2">
+            <p class="text-sky-700/50 dark:text-sky-400/30 text-[9px] tracking-[0.2em] font-bold uppercase">
+                Last Updated 2/15
+            </p>
+            <footer class="text-sky-800/60 dark:text-sky-300/40 text-[10px] tracking-widest font-bold">
+                © 2026 KATSY_LAB
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            html.classList.toggle('dark');
+            
+            if (html.classList.contains('dark')) {
+                icon.setAttribute('data-lucide', 'moon');
+                icon.classList.remove('text-yellow-400');
+                icon.classList.add('text-sky-200');
+            } else {
+                icon.setAttribute('data-lucide', 'sun');
+                icon.classList.remove('text-sky-200');
+                icon.classList.add('text-yellow-400');
+            }
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
+

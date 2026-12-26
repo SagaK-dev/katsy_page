@@ -5,21 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Katsy | Hi I'm japanese.</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com"></script>
     <script>
-        tailwind.config = {
-            darkMode: 'class',
+        if (window.tailwind) {
+            window.tailwind.config = { darkMode: 'class' };
         }
     </script>
     <style>
         body {
-            /* ウユニ塩湖の画像を正しく指定 */
-            background-image: url('https://images.unsplash.com'); 
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
+            background-color: #f0f9ff;
             transition: background-color 0.5s ease;
         }
+        .dark body { background-color: #0f172a; color: #e0f2fe; }
         .dark body::before {
             content: "";
             position: fixed;
@@ -41,8 +37,8 @@
 <body class="font-mono text-sky-950 transition-colors duration-500">
 
     <!-- 右上の切り替えボタン -->
-    <button onclick="toggleDarkMode()" class="fixed top-6 right-6 z-50 p-3 bg-white/20 hover:bg-white/40 border border-white/30 backdrop-blur-md rounded-full transition-all shadow-lg group">
-        <i id="theme-icon" data-lucide="sun" class="w-6 h-6 text-yellow-400 group-hover:rotate-45 transition-transform"></i>
+    <button type="button" aria-label="ダークモード" aria-pressed="false" onclick="toggleDarkMode()" class="fixed top-6 right-6 z-50 p-3 bg-white/20 hover:bg-white/40 border border-white/30 backdrop-blur-md rounded-full transition-all shadow-lg group">
+        <span id="theme-icon" aria-hidden="true" class="w-6 h-6 text-yellow-400 group-hover:rotate-45 transition-transform">☀</span>
     </button>
 
     <div class="min-h-screen flex flex-col items-center justify-center p-6 text-center">
@@ -61,18 +57,18 @@
                 <a href="https://github.com" target="_blank" rel="noopener noreferrer" 
                    class="flex items-center justify-between w-full py-4 px-6 bg-white/90 dark:bg-slate-800/90 text-sky-900 dark:text-sky-100 rounded-2xl hover:bg-sky-50 dark:hover:bg-slate-700 transition-all group shadow-xl">
                     <span class="flex items-center gap-3 font-bold">
-                        <i data-lucide="github" class="w-5 h-5 text-sky-600 dark:text-sky-400"></i> GitHub
+                        GitHub
                     </span>
-                    <i data-lucide="external-link" class="w-4 h-4 opacity-40 group-hover:opacity-100 transition-opacity"></i>
+                    <span aria-hidden="true" class="w-4 h-4 opacity-40 group-hover:opacity-100 transition-opacity">↗</span>
                 </a>
 
                 <!-- X (Twitter) -->
                 <a href="https://x.com" target="_blank" rel="noopener noreferrer" 
                    class="flex items-center justify-between w-full py-4 px-6 bg-sky-600/90 dark:bg-sky-700/90 text-white rounded-2xl hover:bg-sky-500 transition-all group shadow-xl">
                     <span class="flex items-center gap-3 font-bold">
-                        <i data-lucide="twitter" class="w-5 h-5 text-sky-100"></i> X (Twitter)
+                        <span aria-hidden="true" class="w-5 h-5 text-sky-100">𝕏</span> X (Twitter)
                     </span>
-                    <i data-lucide="external-link" class="w-4 h-4 opacity-40 group-hover:opacity-100 transition-opacity"></i>
+                    <span aria-hidden="true" class="w-4 h-4 opacity-40 group-hover:opacity-100 transition-opacity">↗</span>
                 </a>
             </div>
 
@@ -116,23 +112,20 @@
     </div>
 
     <script>
-        lucide.createIcons();
-
         function toggleDarkMode() {
             const html = document.documentElement;
             const icon = document.getElementById('theme-icon');
-            html.classList.toggle('dark');
-            
-            if (html.classList.contains('dark')) {
-                icon.setAttribute('data-lucide', 'moon');
+            const dark = html.classList.toggle('dark');
+            icon.parentElement.setAttribute('aria-pressed', String(dark));
+            if (dark) {
+                icon.textContent = '☾';
                 icon.classList.remove('text-yellow-400');
                 icon.classList.add('text-sky-200');
             } else {
-                icon.setAttribute('data-lucide', 'sun');
+                icon.textContent = '☀';
                 icon.classList.remove('text-sky-200');
                 icon.classList.add('text-yellow-400');
             }
-            lucide.createIcons();
         }
     </script>
 </body>
